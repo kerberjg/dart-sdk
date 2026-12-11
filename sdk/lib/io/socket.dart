@@ -1014,6 +1014,19 @@ abstract interface class Socket implements Stream<Uint8List>, IOSink {
   /// Throws a [SocketException] if the socket is closed.
   InternetAddress get remoteAddress;
 
+  /// Closes the socket.
+  ///
+  /// Any buffered writes will not be flushed automatically, so you should
+  /// call `flush()` before calling `close()`.
+  ///
+  /// Warning: The socket will stay alive unless it is drained.
+  /// This may result in the process being prevented from exiting until
+  /// the socket is drained. To do so, call [drain] in tandem with [close]
+  /// like so:
+  ///
+  /// ```dart
+  /// await Future.wait([socket.drain(), socket.close()]);
+  /// ```
   Future close();
 
   Future get done;

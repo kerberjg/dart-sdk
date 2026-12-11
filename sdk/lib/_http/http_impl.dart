@@ -3715,6 +3715,11 @@ abstract interface class ServerSocketBase<T extends Socket>
     implements Stream<T> {
   int get port;
   InternetAddress get address;
+
+  /// Closes the server socket and stops listening for new connections.
+  ///
+  /// Warning: The process may be prevented from exiting until
+  /// all sockets emitted by [listen] are drained. See [Socket.drain].
   Future<void> close();
 }
 
